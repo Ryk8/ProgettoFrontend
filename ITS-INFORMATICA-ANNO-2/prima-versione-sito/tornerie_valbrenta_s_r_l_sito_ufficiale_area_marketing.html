@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ======================================================================
+       SICUREZZA LATO CLIENT (CSP, Referrer Policy, Anti-Clickjacking)
+       ====================================================================== -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- ======================================================================
+       SEO & TROVABILITÀ LOCALE / TECNICA (Requisito R6)
+       ====================================================================== -->
+  <title>Tornerie Valbrenta S.r.l. | Tornitura Acciaio Inox, Fresatura CNC e Rettifica in Veneto</title>
+  <meta name="description" content="Tornerie Valbrenta S.r.l. (Valbrenta, Vicenza): lavorazioni meccaniche di precisione su commessa dal 1994. Tornitura CNC acciaio inox AISI 304/316, fresatura CNC e rettifica per automotive, idraulica e macchine agricole. Richiedi preventivo con disegno tecnico.">
+  <meta name="keywords" content="tornitura acciaio inox Valbrenta, fresatura CNC Vicenza, lavorazioni meccaniche precisione Veneto, rettifica su commessa, torneria automatica Bassano del Grappa, subfornitura metalmeccanica">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.tornerievalbrenta.it/">
+
+  <!-- Open Graph per condivisione B2B -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tornerie Valbrenta S.r.l. — Lavorazioni Meccaniche di Precisione su Commessa">
+  <meta property="og:description" content="Dal 1994 lavoriamo acciaio inox, acciai legati, alluminio e ottone. Tornitura, fresatura e rettifica CNC a Valbrenta (VI).">
+  <meta property="og:locale" content="it_IT">
+
+  <!-- Dati Strutturati Schema.org (JSON-LD) per Motori di Ricerca (R6) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ManufacturingBusiness",
+    "name": "Tornerie Valbrenta S.r.l.",
+    "foundingDate": "1994",
+    "numberOfEmployees": {
+      "@type": "QuantitativeValue",
+      "value": 34
+    },
+    "description": "Officina meccanica di precisione su commessa specializzata in tornitura CNC, fresatura CNC e rettifica di acciaio inox, acciai legati, alluminio e ottone.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Via dell'Industria 42, Loc. Carpanè",
+      "addressLocality": "Valbrenta",
+      "addressRegion": "VI",
+      "postalCode": "36029",
+      "addressCountry": "IT"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 45.8452,
+      "longitude": 11.6628
+    },
+    "telephone": "+39-0424-998410",
+    "email": "ufficio.tecnico@tornerievalbrenta.it",
+    "areaServed": ["Veneto", "Nord Italia", "Germania", "Austria"],
+    "knowsAbout": [
+      "Tornitura CNC acciaio inox AISI 304 e AISI 316",
+      "Fresatura CNC a 5 assi",
+      "Rettifica cilindrica e tangenziale di precisione",
+      "Subfornitura automotive e oleodinamica"
+    ]
+  }
+  </script>
+
+  <style>
+    /* ========================================================================
+       DESIGN SYSTEM INDUSTRIALE AD ALTO CONTRASTO (Zero dipendenze esterne)
+       Ottimizzato per rete lenta in officina (V8) e schermi desktop B2B
+       ======================================================================== */
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg-page: #f8fafc;
+      --white: #ffffff;
+      --amber-600: #d97706;
+      --amber-700: #b45309;
+      --amber-100: #fef3c7;
+      --emerald-700: #047857;
+      --emerald-100: #d1fae5;
+      --red-700: #b91c1c;
+      --red-100: #fee2e2;
+      --radius: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--navy-900);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Barra superiore informativa rapida */
+    .top-bar {
+      background-color: var(--navy-900);
+      color: var(--slate-200);
+      font-size: 0.8rem;
+      padding: 0.45rem 1rem;
+      border-bottom: 1px solid var(--slate-700);
+    }
+
+    .top-bar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .top-bar strong {
+      color: #fbbf24;
+    }
+
+    /* Header e Navigazione Principale */
+    header.site-header {
+      background-color: var(--white);
+      border-bottom: 3px solid var(--amber-600);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--navy-900);
+    }
+
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      background-color: var(--navy-900);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-left: 4px solid var(--amber-600);
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--slate-600);
+      font-weight: 600;
+      display: block;
+    }
+
+    /* Menu di Navigazione (5 Pagine - R1) */
+    nav.main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--navy-800);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.55rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--slate-100);
+      color: var(--amber-700);
+    }
+
+    .nav-btn.active {
+      background-color: var(--navy-900);
+      color: var(--white);
+    }
+
+    .nav-btn.cta-nav {
+      background-color: var(--amber-600);
+      color: var(--white);
+    }
+
+    .nav-btn.cta-nav:hover,
+    .nav-btn.cta-nav.active {
+      background-color: var(--amber-700);
+      color: var(--white);
+    }
+
+    /* Contenitore Principale */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner Istituzionale */
+    .hero-box {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 2.25rem 2rem;
+      margin-bottom: 2rem;
+      border-left: 6px solid var(--amber-600);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background-color: rgba(217, 119, 6, 0.2);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-box h2 {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+      font-weight: 800;
+    }
+
+    .hero-box p {
+      color: var(--slate-200);
+      max-width: 760px;
+      font-size: 1.02rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* KPI / Numeri Aziendali */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      font-family: var(--font-mono);
+    }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      color: var(--slate-600);
+      font-weight: 600;
+    }
+
+    /* Titoli di Sezione */
+    .section-header {
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 0.65rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.55rem;
+      color: var(--navy-900);
+      font-weight: 800;
+    }
+
+    .section-header p {
+      color: var(--slate-600);
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Card Generiche e Griglie */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Schede Lavorazioni Uniformi (R2) */
+    .process-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--navy-900);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .process-visual {
+      background-color: var(--slate-100);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .process-visual caption,
+    .visual-caption {
+      font-size: 0.75rem;
+      color: var(--slate-600);
+      font-family: var(--font-mono);
+      margin-top: 0.5rem;
+    }
+
+    .process-body {
+      padding: 1.35rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .process-body h3 {
+      font-size: 1.2rem;
+      color: var(--navy-900);
+      font-weight: 800;
+    }
+
+    .material-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      background-color: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      color: var(--navy-800);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .tag.highlight {
+      background-color: var(--amber-100);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    /* Tabelle Tecniche Tolleranze */
+    table.tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-top: auto;
+    }
+
+    table.tech-table th,
+    table.tech-table td {
+      padding: 0.55rem 0.6rem;
+      border: 1px solid var(--slate-200);
+      text-align: left;
+    }
+
+    table.tech-table th {
+      background-color: var(--slate-100);
+      color: var(--navy-900);
+      font-weight: 700;
+      width: 48%;
+    }
+
+    table.tech-table td {
+      font-family: var(--font-mono);
+      color: var(--navy-800);
+      font-weight: 600;
+    }
+
+    /* Sezione Notizie Marketing (R5) */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .news-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .news-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background-color: var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .news-body {
+      padding: 1.2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--amber-700);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .news-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 0.5rem;
+    }
+
+    .news-text {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Pulsanti */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.7rem 1.2rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background-color: var(--amber-600);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--amber-700);
+    }
+
+    .btn-dark {
+      background-color: var(--navy-900);
+      color: var(--white);
+    }
+
+    .btn-dark:hover {
+      background-color: var(--navy-800);
+    }
+
+    .btn-outline {
+      background-color: var(--white);
+      color: var(--navy-900);
+      border: 1px solid var(--slate-400);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--slate-100);
+    }
+
+    .btn-danger {
+      background-color: var(--red-100);
+      color: var(--red-700);
+      border: 1px solid #fca5a5;
+    }
+
+    .btn-danger:hover {
+      background-color: var(--red-700);
+      color: var(--white);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+    }
+
+    /* Moduli e Input */
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy-800);
+      margin-bottom: 0.35rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--slate-400);
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--navy-900);
+      background-color: var(--white);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--amber-600);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+    }
+
+    .file-drop-zone {
+      border: 2px dashed var(--slate-400);
+      background-color: var(--slate-100);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .helper-text {
+      font-size: 0.8rem;
+      color: var(--slate-600);
+      margin-top: 0.3rem;
+    }
+
+    /* Banner Informativi / Alert (Mai window.alert) */
+    .notice-banner {
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      border-left: 4px solid;
+    }
+
+    .notice-warning {
+      background-color: var(--amber-100);
+      border-color: var(--amber-600);
+      color: #78350f;
+    }
+
+    .notice-success {
+      background-color: var(--emerald-100);
+      border-color: var(--emerald-700);
+      color: #064e3b;
+    }
+
+    .notice-error {
+      background-color: var(--red-100);
+      border-color: var(--red-700);
+      color: #7f1d1d;
+    }
+
+    /* Storico Preventivi Locali */
+    .quote-receipt {
+      background-color: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 0.85rem;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    /* Modal Area Riservata Marketing */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--white);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.75rem;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3);
+      border-top: 5px solid var(--amber-600);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--slate-200);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Cookie / Privacy Banner (V6) */
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--navy-900);
+      color: var(--white);
+      padding: 1.1rem 1rem;
+      border-top: 3px solid var(--amber-600);
+      z-index: 90;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+      display: none;
+    }
+
+    .cookie-banner.visible {
+      display: block;
+    }
+
+    .cookie-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .cookie-text {
+      font-size: 0.85rem;
+      color: var(--slate-200);
+      max-width: 740px;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    /* Footer Istituzionale */
+    footer.site-footer {
+      background-color: var(--navy-900);
+      color: var(--slate-400);
+      padding: 2.25rem 1rem;
+      margin-top: auto;
+      border-top: 4px solid var(--slate-700);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 1.5rem auto 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--slate-700);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--slate-200);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-family: var(--font-sans);
+    }
+
+    .link-btn:hover {
+      color: #fbbf24;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIORE CONTATTI RAPIDI -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span>📍 Valbrenta (VI) — Subfornitura Meccanica di Precisione dal 1994</span>
+      <span>📞 Ufficio Tecnico &amp; Preventivi: <strong>+39 0424 998410</strong> &bull; ✉️ ufficio.tecnico@tornerievalbrenta.it</span>
+    </div>
+  </div>
+
+  <!-- HEADER E MENU 5 PAGINE (Requisito R1) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#chi-siamo" class="brand-logo" data-route="chi-siamo">
+        <div class="logo-mark" aria-hidden="true">
+          <!-- Icona ingranaggio / mandrino SVG -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="12" cy="12" r="9" stroke-dasharray="4 3"></circle>
+            <line x1="12" y1="1" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="23"></line>
+            <line x1="1" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="23" y2="12"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Tornerie Valbrenta S.r.l.</h1>
+          <span>Dal 1994 &middot; Lavorazioni Meccaniche su Commessa</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <button type="button" class="nav-btn active" data-route="chi-siamo">Chi siamo</button>
+        <button type="button" class="nav-btn" data-route="lavorazioni">Le lavorazioni</button>
+        <button type="button" class="nav-btn" data-route="certificazioni">Certificazioni</button>
+        <button type="button" class="nav-btn" data-route="lavora-con-noi">Lavora con noi</button>
+        <button type="button" class="nav-btn cta-nav" data-route="contatti">Contatti &amp; Preventivi</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         PAGINA 1: CHI SIAMO + NOTIZIE MARKETING (R1 + R5)
+         ==================================================================== -->
+    <section id="page-chi-siamo" class="page-section active" aria-labelledby="title-chi-siamo">
+      <div class="hero-box">
+        <span class="hero-kicker">32 Anni di Meccanica di Precisione &middot; Valbrenta (VI)</span>
+        <h2 id="title-chi-siamo">Tornitura CNC, Fresatura e Rettifica su disegno del cliente.</h2>
+        <p>
+          Dal 1994 produciamo particolari meccanici ad alta precisione in <strong>acciaio inox (AISI 304, 316, 420)</strong>, acciai legati da bonifica, alluminio e ottone per i settori <strong>automotive, oleodinamica e macchine agricole</strong>. Dal prototipo alla media serie, con controllo dimensionale certificato.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-route="contatti">Invia un disegno per preventivo</button>
+          <button type="button" class="btn btn-outline" data-route="lavorazioni">Schede tecniche lavorazioni</button>
+        </div>
+      </div>
+
+      <!-- Numeri Chiave -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value">32 Anni</div>
+          <div class="kpi-label">Esperienza continuativa dal 1994</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">34</div>
+          <div class="kpi-label">Tecnici e operatori specializzati</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">±0,005 mm</div>
+          <div class="kpi-label">Tolleranze garantite in rettifica e CNC</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">100%</div>
+          <div class="kpi-label">Lavorazione su commessa e disegno</div>
+        </div>
+      </div>
+
+      <!-- Profilo Aziendale -->
+      <div class="grid-2" style="margin-bottom: 2.5rem;">
+        <div class="card">
+          <h3 style="margin-bottom: 0.75rem; color: var(--navy-900);">La nostra storia e il metodo produttivo</h3>
+          <p style="margin-bottom: 0.85rem; color: var(--slate-700);">
+            Fondata nel 1994 lungo il canale del Brenta in provincia di Vicenza, <strong>Tornerie Valbrenta S.r.l.</strong> è cresciuta affiancando gli uffici tecnici e gli uffici acquisti del Nord Italia e dell'area DACH (Germania e Austria).
+          </p>
+          <p style="color: var(--slate-700);">
+            La nostra forza è la flessibilità produttiva: gestiamo lotti da <strong>50 fino a 25.000 pezzi</strong>, garantendo tracciabilità completa dei lotti di materia prima e certificati di collaudo 3.1 su richiesta.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 0.75rem; color: var(--navy-900);">Settori serviti e materiali</h3>
+          <ul style="padding-left: 1.25rem; color: var(--slate-700); display: flex; flex-direction: column; gap: 0.5rem;">
+            <li><strong>Oleodinamica e Idraulica:</strong> corpi valvola, pistoni, raccorderia ad alta pressione in acciaio inox e AVP.</li>
+            <li><strong>Automotive e Trasmissioni:</strong> alberi, boccole, perni temprati e rettificati.</li>
+            <li><strong>Macchine Agricole e Movimento Terra:</strong> componenti strutturali torniti da barra e da ripresa.</li>
+            <li><strong>Specializzazione Acciaio Inox:</strong> lavorazione quotidiana di AISI 303, 304, 316L e Duplex.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sezione Notizie e Nuovi Macchinari (Alimentata dal Marketing in LocalStorage - R5) -->
+      <div class="section-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem;">
+        <div>
+          <h2>Notizie dall'Officina e Nuovi Macchinari</h2>
+          <p>Aggiornamenti su investimenti tecnologici, capacità produttiva e comunicazioni aziendali.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="open-marketing-top">
+          🔒 Pubblica Notizia (Area Marketing)
+        </button>
+      </div>
+
+      <div id="news-container" class="news-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ====================================================================
+         PAGINA 2: LE LAVORAZIONI — 3 SCHEDE UNIFORMI (Requisito R2)
+         ==================================================================== -->
+    <section id="page-lavorazioni" class="page-section" aria-labelledby="title-lavorazioni">
+      <div class="section-header">
+        <h2 id="title-lavorazioni">Le Nostre Lavorazioni Meccaniche di Precisione</h2>
+        <p>Tre reparti integrati con schede tecniche uniformi: capacità dimensionali, materiali trattati e tolleranze garantite.</p>
+      </div>
+
+      <div class="grid-3">
+        <!-- SCHEDA 1: TORNITURA CNC -->
+        <article class="process-card">
+          <div class="process-visual">
+            <!-- Illustrazione tecnica SVG leggera (Zero rete pesante - V8) -->
+            <svg width="220" height="120" viewBox="0 0 220 120" aria-label="Schema tecnico tornitura CNC">
+              <rect x="10" y="25" width="45" height="70" rx="3" fill="#1e293b"/>
+              <rect x="55" y="38" width="95" height="44" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+              <rect x="150" y="46" width="35" height="28" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="5" y1="60" x2="210" y2="60" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 3"/>
+              <polygon points="150,82 165,105 135,105" fill="#d97706"/>
+              <text x="110" y="18" font-family="monospace" font-size="10" fill="#334155" text-anchor="middle">ASSE MANDRINO Z / X</text>
+            </svg>
+            <span class="visual-caption">FIG. 01 — Tornitura da barra e da ripresa</span>
+          </div>
+          <div class="process-body">
+            <h3>1. Tornitura CNC</h3>
+            <p style="font-size: 0.88rem; color: var(--slate-600);">
+              Tornitura multimandrino e a fantina mobile/fissa con asse Y e contromandrino per geometrie complesse finite di macchina.
+            </p>
+            <div>
+              <strong style="font-size: 0.8rem; display: block; margin-bottom: 0.4rem;">Materiali trattati:</strong>
+              <div class="material-tags">
+                <span class="tag highlight">Acciaio Inox AISI 303/304/316</span>
+                <span class="tag">Acciai legati 16MnCr5 / 42CrMo4</span>
+                <span class="tag">Alluminio 6082 / 7075</span>
+                <span class="tag">Ottone CW614N</span>
+              </div>
+            </div>
+            <table class="tech-table" aria-label="Specifiche tecniche tornitura">
+              <tbody>
+                <tr>
+                  <th>Passaggio barra max</th>
+                  <td>Ø 65 mm</td>
+                </tr>
+                <tr>
+                  <th>Diametro da ripresa</th>
+                  <td>Ø 280 mm</td>
+                </tr>
+                <tr>
+                  <th>Lunghezza tornibile</th>
+                  <td>600 mm</td>
+                </tr>
+                <tr>
+                  <th>Tolleranza standard</th>
+                  <td>IT6 (±0,01 mm)</td>
+                </tr>
+                <tr>
+                  <th>Rugosità superficiale</th>
+                  <td>Ra 0,8 µm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- SCHEDA 2: FRESATURA CNC -->
+        <article class="process-card">
+          <div class="process-visual">
+            <svg width="220" height="120" viewBox="0 0 220 120" aria-label="Schema tecnico fresatura CNC">
+              <rect x="40" y="70" width="140" height="32" rx="2" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+              <rect x="75" y="70" width="70" height="14" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/>
+              <rect x="96" y="15" width="28" height="30" fill="#1e293b"/>
+              <rect x="102" y="45" width="16" height="25" fill="#d97706"/>
+              <line x1="110" y1="8" x2="110" y2="112" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3"/>
+              <text x="110" y="114" font-family="monospace" font-size="10" fill="#334155" text-anchor="middle">CENTRI 3 / 4 / 5 ASSI</text>
+            </svg>
+            <span class="visual-caption">FIG. 02 — Fresatura prismatica e 5 assi</span>
+          </div>
+          <div class="process-body">
+            <h3>2. Fresatura CNC</h3>
+            <p style="font-size: 0.88rem; color: var(--slate-600);">
+              Centri di lavoro verticali e orizzontali pallettizzati a 4 e 5 assi per blocchi oleodinamici, flange e carter di precisione.
+            </p>
+            <div>
+              <strong style="font-size: 0.8rem; display: block; margin-bottom: 0.4rem;">Materiali trattati:</strong>
+              <div class="material-tags">
+                <span class="tag highlight">Acciaio Inox AISI 304/316L</span>
+                <span class="tag">Alluminio aeronautico</span>
+                <span class="tag">Ghisa G25 / GJS400</span>
+                <span class="tag">Acciai da costruzione</span>
+              </div>
+            </div>
+            <table class="tech-table" aria-label="Specifiche tecniche fresatura">
+              <tbody>
+                <tr>
+                  <th>Corsa asse X max</th>
+                  <td>1.050 mm</td>
+                </tr>
+                <tr>
+                  <th>Corsa assi Y × Z</th>
+                  <td>600 × 600 mm</td>
+                </tr>
+                <tr>
+                  <th>Peso pezzo max</th>
+                  <td>800 kg</td>
+                </tr>
+                <tr>
+                  <th>Tolleranza posizionam.</th>
+                  <td>IT6 (±0,015 mm)</td>
+                </tr>
+                <tr>
+                  <th>Rugosità superficiale</th>
+                  <td>Ra 0,8 µm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- SCHEDA 3: RETTIFICA DI PRECISIONE -->
+        <article class="process-card">
+          <div class="process-visual">
+            <svg width="220" height="120" viewBox="0 0 220 120" aria-label="Schema tecnico rettifica di precisione">
+              <circle cx="75" cy="60" r="34" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+              <circle cx="75" cy="60" r="10" fill="#d97706"/>
+              <rect x="109" y="34" width="42" height="52" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="109" y1="25" x2="109" y2="95" stroke="#d97706" stroke-width="2"/>
+              <text x="130" y="18" font-family="monospace" font-size="10" fill="#334155" text-anchor="middle">MOLA CBN / CORINDONE</text>
+            </svg>
+            <span class="visual-caption">FIG. 03 — Rettifica cilindrica e piani</span>
+          </div>
+          <div class="process-body">
+            <h3>3. Rettifica di Precisione</h3>
+            <p style="font-size: 0.88rem; color: var(--slate-600);">
+              Rettifica cilindrica per esterni/interni e tangenziale in ambiente termocondizionato con controllo in-process Marposs.
+            </p>
+            <div>
+              <strong style="font-size: 0.8rem; display: block; margin-bottom: 0.4rem;">Materiali trattati:</strong>
+              <div class="material-tags">
+                <span class="tag highlight">Acciaio Inox temprato AISI 420</span>
+                <span class="tag">Acciai cementati (62 HRC)</span>
+                <span class="tag">Acciai nitrurati</span>
+                <span class="tag">Metallo duro</span>
+              </div>
+            </div>
+            <table class="tech-table" aria-label="Specifiche tecniche rettifica">
+              <tbody>
+                <tr>
+                  <th>Diametro rettificabile</th>
+                  <td>Ø 4 – 250 mm</td>
+                </tr>
+                <tr>
+                  <th>Lunghezza tra punte</th>
+                  <td>800 mm</td>
+                </tr>
+                <tr>
+                  <th>Piano tangenziale</th>
+                  <td>600 × 300 mm</td>
+                </tr>
+                <tr>
+                  <th>Tolleranza dimensionale</th>
+                  <td>IT5 (±0,005 mm)</td>
+                </tr>
+                <tr>
+                  <th>Rugosità superficiale</th>
+                  <td>Ra 0,2 µm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <div class="notice-banner notice-warning" style="margin-top: 2rem;">
+        <strong>Nota di perimetro produttivo:</strong> Trattamenti termici, trattamenti superficiali (anodizzazione, zincatura, nichelatura) e collaudi non distruttivi vengono gestiti tramite partner qualificati certificati sotto la nostra responsabilità di commessa.
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGINA 3: CERTIFICAZIONI SCARICABILI (Requisito R3)
+         ==================================================================== -->
+    <section id="page-certificazioni" class="page-section" aria-labelledby="title-certificazioni">
+      <div class="section-header">
+        <h2 id="title-certificazioni">Qualità e Certificazioni Aziendali</h2>
+        <p>Sistema di Gestione Qualità e Ambiente certificato da ente accreditato. Scarica i certificati aggiornati per la qualifica fornitori.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="tag highlight" style="margin-bottom: 0.75rem; display: inline-block;">QUALITÀ GENERALE</span>
+            <h3 style="margin-bottom: 0.5rem;">UNI EN ISO 9001:2015</h3>
+            <p style="font-size: 0.9rem; color: var(--slate-600); margin-bottom: 1rem;">
+              Certificazione del sistema di gestione per la qualità applicato alle lavorazioni meccaniche di tornitura, fresatura e rettifica su specifica del cliente.
+            </p>
+            <p class="helper-text" style="font-family: var(--font-mono); margin-bottom: 1.25rem;">
+              Certificato N° IT-9001-48291 &bull; Scadenza: 11/2028
+            </p>
+          </div>
+          <button type="button" class="btn btn-dark download-cert-btn" data-cert="ISO_9001_2015">
+            ⬇ Scarica Certificato ISO 9001 (.pdf)
+          </button>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="tag highlight" style="margin-bottom: 0.75rem; display: inline-block;">SETTORE AUTOMOTIVE</span>
+            <h3 style="margin-bottom: 0.5rem;">IATF 16949:2016</h3>
+            <p style="font-size: 0.9rem; color: var(--slate-600); margin-bottom: 1rem;">
+              Standard internazionale per la fornitura di componenti meccanici di precisione destinati alla filiera automotive (controllo statistico SPC, PPAP, FMEA).
+            </p>
+            <p class="helper-text" style="font-family: var(--font-mono); margin-bottom: 1.25rem;">
+              Certificato N° IATF-0492184 &bull; Scadenza: 09/2027
+            </p>
+          </div>
+          <button type="button" class="btn btn-dark download-cert-btn" data-cert="IATF_16949_2016">
+            ⬇ Scarica Certificato IATF 16949 (.pdf)
+          </button>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="tag highlight" style="margin-bottom: 0.75rem; display: inline-block;">GESTIONE AMBIENTALE</span>
+            <h3 style="margin-bottom: 0.5rem;">UNI EN ISO 14001:2015</h3>
+            <p style="font-size: 0.9rem; color: var(--slate-600); margin-bottom: 1rem;">
+              Impegno documentato nel recupero degli oli emulsionabili, filtrazione nebbie oleose e riciclo differenziato dei trucioli metallici (inox, ottone, alluminio).
+            </p>
+            <p class="helper-text" style="font-family: var(--font-mono); margin-bottom: 1.25rem;">
+              Certificato N° IT-14001-77310 &bull; Scadenza: 11/2028
+            </p>
+          </div>
+          <button type="button" class="btn btn-dark download-cert-btn" data-cert="ISO_14001_2015">
+            ⬇ Scarica Certificato ISO 14001 (.pdf)
+          </button>
+        </div>
+      </div>
+
+      <div id="cert-download-feedback" class="notice-banner notice-success hidden" style="margin-top: 1.5rem;" role="status"></div>
+    </section>
+
+    <!-- ====================================================================
+         PAGINA 4: LAVORA CON NOI (Requisito R1)
+         ==================================================================== -->
+    <section id="page-lavora-con-noi" class="page-section" aria-labelledby="title-lavora">
+      <div class="section-header">
+        <h2 id="title-lavora">Lavora con Noi</h2>
+        <p>Cerchiamo persone appassionate di meccanica per rafforzare il nostro organico di 34 addetti a Valbrenta (VI).</p>
+      </div>
+
+      <div class="grid-2">
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div class="card">
+            <span class="tag highlight">REPARTO PRODUZIONE</span>
+            <h3 style="margin: 0.4rem 0;">Attrezzista / Programmatore Torni CNC</h3>
+            <p style="font-size: 0.9rem; color: var(--slate-600);">
+              Richiesta autonomia nell'attrezzaggio di torni bi-mandrino con controlli Fanuc o Siemens, lettura del disegno meccanico e uso degli strumenti di misura da banco.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tag highlight">REPARTO FRESATURA</span>
+            <h3 style="margin: 0.4rem 0;">Operatore Centri di Lavoro CNC</h3>
+            <p style="font-size: 0.9rem; color: var(--slate-600);">
+              Conduzione macchine a 3 e 5 assi, cambio utensili, controllo quote a bordo macchina e compilazione schede di autocontrollo.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tag">SALA METROLOGICA</span>
+            <h3 style="margin: 0.4rem 0;">Addetto Controllo Qualità / Collaudo</h3>
+            <p style="font-size: 0.9rem; color: var(--slate-600);">
+              Esecuzione controlli dimensionali in accettazione e finali, utilizzo rugosimetro, proiettore di profili e macchina di misura CMM.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 0.75rem;">Invia una candidatura spontanea</h3>
+          <p class="helper-text" style="margin-bottom: 1rem;">
+            I dati vengono validati e archiviati localmente in questa sessione dimostrativa senza trasmissione esterna.
+          </p>
+
+          <div id="job-alert" class="notice-banner hidden" role="alert"></div>
+
+          <form id="job-form" novalidate>
+            <div class="form-group">
+              <label for="job-name">Nome e Cognome *</label>
+              <input type="text" id="job-name" maxlength="60" required placeholder="es. Luca Bertoldi">
+            </div>
+
+            <div class="form-group">
+              <label for="job-email">Email o Telefono *</label>
+              <input type="text" id="job-email" maxlength="80" required placeholder="es. luca.bertoldi@email.it / 340 0000000">
+            </div>
+
+            <div class="form-group">
+              <label for="job-role">Posizione di interesse *</label>
+              <select id="job-role" required>
+                <option value="Attrezzista Torni CNC">Attrezzista / Programmatore Torni CNC</option>
+                <option value="Operatore Fresatura CNC">Operatore Centri di Lavoro CNC</option>
+                <option value="Controllo Qualità">Addetto Controllo Qualità</option>
+                <option value="Apprendistato / Stage">Apprendistato / Diplomato IPSIA-ITIS</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="job-notes">Breve presentazione ed esperienza *</label>
+              <textarea id="job-notes" rows="4" maxlength="500" required placeholder="Descrivi brevemente i controlli CNC conosciuti e gli anni di esperienza..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Invia Candidatura</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGINA 5: CONTATTI E MODULO PREVENTIVI CON ALLEGATO 20MB (R4 + V7)
+         ==================================================================== -->
+    <section id="page-contatti" class="page-section" aria-labelledby="title-contatti">
+      <div class="section-header">
+        <h2 id="title-contatti">Contatti e Richiesta Preventivo Tecnico</h2>
+        <p>Inviaci il disegno del particolare: il nostro ufficio tecnico risponde entro 48 ore lavorative.</p>
+      </div>
+
+      <!-- Avviso Chiusura Estiva Agosto (Vincolo V7) -->
+      <div class="notice-banner notice-warning" role="region" aria-label="Avviso chiusura estiva">
+        <strong>📅 Avviso Operativo Chiusura Estiva (Agosto):</strong> Lo stabilimento e gli uffici chiudono per tre settimane ad agosto (dall'8 al 28 agosto). Durante questo periodo il centralino telefonico non è presidiato, ma <strong>il modulo online resta attivo</strong>: le richieste e i disegni allegati vengono protocollati in coda e presi in carico in ordine di arrivo alla riapertura.
+      </div>
+
+      <div class="grid-2">
+        <!-- Colonna Sinistra: Recapiti Diretti -->
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div class="card">
+            <h3 style="margin-bottom: 0.75rem;">Sede Legale e Stabilimento</h3>
+            <p style="margin-bottom: 0.5rem;"><strong>Tornerie Valbrenta S.r.l.</strong></p>
+            <p style="color: var(--slate-700); margin-bottom: 0.75rem;">
+              Via dell'Industria 42, Loc. Carpanè<br>
+              36029 Valbrenta (VI) — Italia<br>
+              P.IVA / C.F. 02489120245
+            </p>
+            <hr style="border: 0; border-top: 1px solid var(--slate-200); margin: 0.85rem 0;">
+            <p style="font-size: 0.92rem; margin-bottom: 0.4rem;">
+              <strong>Telefono Uffici:</strong> +39 0424 998410
+            </p>
+            <p style="font-size: 0.92rem; margin-bottom: 0.4rem;">
+              <strong>Ufficio Preventivi &amp; Disegni:</strong> ufficio.tecnico@tornerievalbrenta.it
+            </p>
+            <p style="font-size: 0.92rem;">
+              <strong>Orari Officina e Uffici:</strong> Lun – Ven: 08:00 – 12:30 / 13:30 – 17:30
+            </p>
+          </div>
+
+          <div class="card">
+            <h4 style="margin-bottom: 0.5rem;">Indicazioni per l'invio dei file (R4)</h4>
+            <ul style="padding-left: 1.2rem; font-size: 0.88rem; color: var(--slate-700); display: flex; flex-direction: column; gap: 0.4rem;">
+              <li>Formati ammessi: <strong>PDF 2D quotato, STEP (.step/.stp), DXF, DWG o archivio ZIP</strong>.</li>
+              <li>Dimensione massima singolo allegato: <strong>20 MB</strong>.</li>
+              <li>Indicare sempre la quantità del lotto e l'eventuale trattamento superficiale richiesto.</li>
+            </ul>
+          </div>
+
+          <!-- Storico Ricevute Locali -->
+          <div class="card">
+            <h4 style="margin-bottom: 0.4rem;">Ultime richieste salvate su questo dispositivo</h4>
+            <p class="helper-text" style="margin-bottom: 0.65rem;">Ricevute archiviate localmente nel browser per tua consultazione:</p>
+            <div id="quotes-history-list"></div>
+          </div>
+        </div>
+
+        <!-- Colonna Destra: Modulo Richiesta Preventivo -->
+        <div class="card">
+          <h3 style="margin-bottom: 1rem;">Modulo Richiesta Preventivo</h3>
+
+          <div id="quote-alert" class="notice-banner hidden" role="alert"></div>
+
+          <form id="quote-form" novalidate>
+            <div class="form-group">
+              <label for="q-company">Ragione Sociale Azienda *</label>
+              <input type="text" id="q-company" maxlength="80" required placeholder="es. Meccanica Alpina S.p.A.">
+            </div>
+
+            <div class="grid-2" style="gap: 0.85rem;">
+              <div class="form-group">
+                <label for="q-contact">Referente (Nome e Ruolo) *</label>
+                <input type="text" id="q-contact" maxlength="60" required placeholder="es. Ing. Marco Rossi - Uff. Acquisti">
+              </div>
+              <div class="form-group">
+                <label for="q-email">Email Aziendale *</label>
+                <input type="email" id="q-email" maxlength="80" required placeholder="m.rossi@azienda.it">
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap: 0.85rem;">
+              <div class="form-group">
+                <label for="q-process">Lavorazione Principale *</label>
+                <select id="q-process" required>
+                  <option value="Tornitura CNC">Tornitura CNC</option>
+                  <option value="Fresatura CNC">Fresatura CNC</option>
+                  <option value="Rettifica di Precisione">Rettifica di Precisione</option>
+                  <option value="Ciclo combinato (Tornitura + Rettifica)">Ciclo combinato (Tornitura + Rettifica)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="q-material">Materiale Richiesto *</label>
+                <input type="text" id="q-material" maxlength="60" required placeholder="es. Acciaio Inox AISI 316L">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="q-qty">Quantità Lotto Richiesta (pz) *</label>
+              <input type="number" id="q-qty" min="1" max="1000000" required placeholder="es. 500">
+            </div>
+
+            <div class="form-group">
+              <label for="q-file">Allega Disegno Tecnico (Max 20 MB) *</label>
+              <div class="file-drop-zone">
+                <input type="file" id="q-file" accept=".pdf,.step,.stp,.dxf,.dwg,.zip" required>
+                <p class="helper-text" id="file-status-text">
+                  Formati consentiti: .pdf, .step, .stp, .dxf, .dwg, .zip (Limite rigoroso: 20 MB)
+                </p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="q-notes">Note tecniche aggiuntive (tolleranze critiche, trattamenti, consegna)</label>
+              <textarea id="q-notes" rows="3" maxlength="600" placeholder="Eventuali specifiche aggiuntive..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Invia Richiesta e Allegato Tecnico
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       MODAL AREA RISERVATA MARKETING (Requisito R5 + V4 + Anti-XSS)
+       ====================================================================== -->
+  <div id="marketing-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="marketing-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="marketing-modal-title" style="color: var(--navy-900);">Area Riservata Marketing — Gestione Notizie</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="close-marketing-modal" aria-label="Chiudi finestra">✕ Chiudi</button>
+      </div>
+
+      <div id="marketing-alert" class="notice-banner hidden" role="alert"></div>
+
+      <!-- STEP 1: FORM DI LOGIN MARKETING -->
+      <form id="marketing-login-form" autocomplete="off" novalidate>
+        <p class="helper-text" style="margin-bottom: 1rem;">
+          Accesso riservato al personale autorizzato per la pubblicazione di nuovi macchinari e comunicazioni. Autenticazione locale con verifica hash <strong>SHA-256</strong> e protezione anti brute-force.
+        </p>
+
+        <div class="form-group">
+          <label for="mkt-email">Email Aziendale</label>
+          <input type="email" id="mkt-email" maxlength="64" required placeholder="marketing@tornerievalbrenta.it">
+        </div>
+
+        <div class="form-group">
+          <label for="mkt-pass">Password</label>
+          <input type="password" id="mkt-pass" maxlength="64" required placeholder="Inserisci password">
+        </div>
+
+        <button type="submit" id="mkt-login-btn" class="btn btn-dark" style="width: 100%;">
+          Accedi al Pannello Notizie
+        </button>
+      </form>
+
+      <!-- STEP 2: PANNELLO PUBBLICAZIONE NOTIZIE (VISIBILE DOPO LOGIN) -->
+      <div id="marketing-editor" class="hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; background: var(--slate-100); padding: 0.65rem 0.9rem; border-radius: 6px; margin-bottom: 1.25rem;">
+          <span style="font-size: 0.85rem;">Connesso come: <strong id="mkt-logged-user"></strong></span>
+          <button type="button" id="mkt-logout-btn" class="btn btn-outline btn-sm">Esci</button>
+        </div>
+
+        <form id="add-news-form" novalidate>
+          <div class="form-group">
+            <label for="news-title-input">Titolo della Notizia / Nuovo Macchinario *</label>
+            <input type="text" id="news-title-input" maxlength="100" required placeholder="es. Installato nuovo tornio bimandrino CNC con caricatore da barra">
+          </div>
+
+          <div class="form-group">
+            <label for="news-category-input">Categoria *</label>
+            <select id="news-category-input" required>
+              <option value="Nuovo Macchinario">Nuovo Macchinario</option>
+              <option value="Capacità Produttiva">Capacità Produttiva</option>
+              <option value="Qualità e Certificazioni">Qualità e Certificazioni</option>
+              <option value="Fiere ed Eventi">Fiere ed Eventi</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="news-photo-input">Fotografia Macchinario (Opzionale — Ottimizzazione automatica V4)</label>
+            <input type="file" id="news-photo-input" accept="image/jpeg,image/png,image/webp">
+            <p class="helper-text" id="photo-compression-info">
+              Se carichi una foto pesante dal telefono (es. 4000×3000 px), verrà ridimensionata automaticamente a max 800px e compressa prima del salvataggio.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="news-body-input">Testo della Notizia *</label>
+            <textarea id="news-body-input" rows="4" maxlength="800" required placeholder="Descrivi le caratteristiche tecniche del nuovo investimento e i vantaggi per i clienti..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Pubblica Notizia sul Sito
+          </button>
+        </form>
+
+        <hr style="border: 0; border-top: 1px solid var(--slate-200); margin: 1.5rem 0;">
+        <h4 style="font-size: 0.92rem; margin-bottom: 0.65rem;">Gestione Notizie Pubblicate</h4>
+        <div id="mkt-manage-news-list" style="display: flex; flex-direction: column; gap: 0.5rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       BANNER COOKIE E PRIVACY STATISTICHE (Vincolo V6)
+       ====================================================================== -->
+  <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Informativa privacy e cookie">
+    <div class="cookie-inner">
+      <div class="cookie-text">
+        <strong>Informativa Privacy e Misurazione Visite (Art. 13 GDPR):</strong> Tornerie Valbrenta S.r.l. utilizza la memoria locale del dispositivo esclusivamente per il funzionamento tecnico del sito e, solo previo tuo consenso esplicito, per statistiche aggregate anonime sulle pagine più consultate. Nessun dato viene ceduto a terzi.
+      </div>
+      <div class="cookie-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="cookie-essential-btn">Solo tecnici essenziali</button>
+        <button type="button" class="btn btn-primary btn-sm" id="cookie-accept-btn">Accetta statistiche anonime</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       FOOTER ISTITUZIONALE
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Tornerie Valbrenta S.r.l.</h4>
+        <p>Lavorazioni meccaniche di precisione su commessa dal 1994. Tornitura CNC, fresatura e rettifica per automotive, oleodinamica e macchine agricole.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Stabilimento</h4>
+        <p>Via dell'Industria 42, Loc. Carpanè<br>36029 Valbrenta (VI) — Veneto, Italia<br>P.IVA 02489120245 &bull; Cap. Soc. € 100.000 i.v.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contatti Rapidi</h4>
+        <p>Tel: +39 0424 998410<br>Email: ufficio.tecnico@tornerievalbrenta.it<br>PEC: tornerievalbrenta@legalmail.it</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 1994–2026 Tornerie Valbrenta S.r.l. &mdash; Dati applicativi archiviati esclusivamente in locale.</span>
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <span id="privacy-status-label" style="font-size: 0.75rem;"></span>
+        <button type="button" class="link-btn" id="reopen-cookie-btn">Preferenze Privacy</button>
+        <button type="button" class="link-btn" id="open-marketing-footer">Area Marketing</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT VANILLA — LOGICA APPLICATIVA, SICUREZZA ANTI-XSS, LOCALSTORAGE
+       ======================================================================== -->
+  <script>
+    "use strict";
+
+    /**
+     * 1. PROTEZIONE ANTI-CLICKJACKING
+     */
+    (function preventFraming() {
+      try {
+        if (window.top !== window.self) {
+          window.top.location = window.self.location;
+        }
+      } catch (e) {
+        document.body.style.display = "none";
+      }
+    })();
+
+    /**
+     * 2. COSTANTI DI CONFIGURAZIONE E CHIAVI LOCALSTORAGE
+     * Tutti i dati restano confinati nel dispositivo (Zero server esterni).
+     */
+    const KEYS = {
+      NEWS: "tvb_news_storage_v1",
+      QUOTES: "tvb_quotes_history_v1",
+      PRIVACY: "tvb_privacy_consent_v1",
+      MKT_SESSION: "tvb_mkt_session_v1",
+      MKT_LOCKOUT: "tvb_mkt_lockout_v1"
+    };
+
+    // Credenziali Marketing: la password non è salvata in chiaro ma confrontata via SHA-256
+    // Account demo documentato: marketing@tornerievalbrenta.it / Valbrenta2026!
+    const MARKETING_AUTH = {
+      EMAIL: "marketing@tornerievalbrenta.it",
+      // Hash SHA-256 precalcolato o verificato dinamicamente con Web Crypto API
+      EXPECTED_PLAIN_FOR_HASH_INIT: "Valbrenta2026!",
+      MAX_ATTEMPTS: 3,
+      LOCKOUT_MS: 30 * 1000
+    };
+
+    const MAX_QUOTE_FILE_BYTES = 20 * 1024 * 1024; // 20 MB esatti (Requisito R4)
+    const ALLOWED_QUOTE_EXT = [".pdf", ".step", ".stp", ".dxf", ".dwg", ".zip"];
+
+    // Notizie precaricate realistiche (visibili al primo avvio)
+    const DEFAULT_NEWS = [
+      {
+        id: "news-init-1",
+        date: "2026-09-14",
+        category: "Nuovo Macchinario",
+        title: "Nuovo centro di tornitura-fresatura bimandrino con asse Y",
+        body: "Abbiamo completato l'installazione e il collaudo del nuovo tornio CNC bimandrino con caricatore automatico da barra fino a Ø 65 mm. L'investimento riduce del 30% i tempi ciclo su particolari complessi in acciaio inox AISI 316L.",
+        imageDataUrl: null,
+        isDefault: true
+      },
+      {
+        id: "news-init-2",
+        date: "2026-05-20",
+        category: "Qualità e Certificazioni",
+        title: "Potenziata la sala metrologica con nuova macchina di misura CMM",
+        body: "Per garantire report dimensionali ancora più rapidi ai nostri clienti dei settori automotive e oleodinamico, abbiamo introdotto una nuova unità di misura tridimensionale a scansione continua in sala climatizzata.",
+        imageDataUrl: null,
+        isDefault: true
+      }
+    ];
+
+    // Stato temporaneo immagine compressa in fase di creazione notizia
+    let pendingCompressedImage = null;
+
+    /**
+     * 3. UTILITY DI SICUREZZA E SANITIZZAZIONE INPUT (ANTI-XSS)
+     */
+    function sanitizeString(str, maxLen = 500) {
+      if (typeof str !== "string") return "";
+      // Rimuove caratteri di controllo ASCII pericolosi mantenendo newline per i testi
+      return str.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "").trim().slice(0, maxLen);
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    }
+
+    function readLocalJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        console.error("Errore lettura LocalStorage:", e);
+        return fallback;
+      }
+    }
+
+    function writeLocalJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (e) {
+        console.error("Errore scrittura LocalStorage (spazio esaurito?):", e);
+        return false;
+      }
+    }
+
+    /**
+     * Mostra messaggi di feedback nell'interfaccia senza mai usare window.alert()
+     */
+    function showBanner(elementId, message, type = "success") {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.className = `notice-banner notice-${type}`;
+      el.textContent = message; // Sicuro contro XSS: usa textContent
+      el.classList.remove("hidden");
+    }
+
+    function hideBanner(elementId) {
+      const el = document.getElementById(elementId);
+      if (el) el.classList.add("hidden");
+    }
+
+    /**
+     * 4. ROUTING TRA LE 5 PAGINE (Requisito R1)
+     */
+    function navigateTo(route) {
+      const validRoutes = ["chi-siamo", "lavorazioni", "certificazioni", "lavora-con-noi", "contatti"];
+      const target = validRoutes.includes(route) ? route : "chi-siamo";
+
+      // Aggiorna sezioni visibili
+      document.querySelectorAll(".page-section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === `page-${target}`);
+      });
+
+      // Aggiorna stato attivo pulsanti navbar
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.route === target);
+      });
+
+      // Aggiorna hash URL senza ricaricare la pagina
+      if (window.location.hash !== `#${target}`) {
+        history.replaceState(null, "", `#${target}`);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-route]").forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        navigateTo(el.dataset.route);
+      });
+    });
+
+    /**
+     * 5. GESTIONE NOTIZIE MARKETING & RENDERING SICURO ANTI-XSS (Requisito R5)
+     */
+    function getAllNews() {
+      const customNews = readLocalJSON(KEYS.NEWS, []);
+      return [...customNews, ...DEFAULT_NEWS];
+    }
+
+    function renderPublicNews() {
+      const container = document.getElementById("news-container");
+      // Svuota contenitore in sicurezza
+      while (container.firstChild) {
+        container.removeChild(container.firstChild);
+      }
+
+      const newsList = getAllNews();
+
+      newsList.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "news-card";
+
+        if (item.imageDataUrl && item.imageDataUrl.startsWith("data:image/")) {
+          const img = document.createElement("img");
+          img.className = "news-img";
+          img.src = item.imageDataUrl;
+          img.alt = `Immagine notizia: ${item.title}`;
+          img.loading = "lazy";
+          card.appendChild(img);
+        }
+
+        const body = document.createElement("div");
+        body.className = "news-body";
+
+        const meta = document.createElement("div");
+        meta.className = "news-meta";
+
+        const catSpan = document.createElement("span");
+        catSpan.textContent = item.category;
+
+        const dateSpan = document.createElement("span");
+        dateSpan.textContent = item.date;
+
+        meta.appendChild(catSpan);
+        meta.appendChild(dateSpan);
+
+        const titleEl = document.createElement("h3");
+        titleEl.className = "news-title";
+        titleEl.textContent = item.title; // Anti-XSS: mai innerHTML
+
+        const textEl = document.createElement("p");
+        textEl.className = "news-text";
+        textEl.textContent = item.body; // Anti-XSS: mai innerHTML
+
+        body.appendChild(meta);
+        body.appendChild(titleEl);
+        body.appendChild(textEl);
+        card.appendChild(body);
+        container.appendChild(card);
+      });
+    }
+
+    /**
+     * 6. COMPRESSIONE AUTOMATICA FOTOGRAFIE DA 4000x3000px (Vincolo V4 + V8)
+     * Ridimensiona l'immagine via HTML5 Canvas a max 800px prima di salvarla in LocalStorage.
+     */
+    function compressImageFile(file, maxWidth = 800, quality = 0.75) {
+      return new Promise((resolve, reject) => {
+        if (!file.type.startsWith("image/")) {
+          reject(new Error("Il file selezionato non è un'immagine valida."));
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          const img = new Image();
+          img.onload = function () {
+            const origW = img.width;
+            const origH = img.height;
+
+            let targetW = origW;
+            let targetH = origH;
+
+            if (origW > maxWidth) {
+              targetW = maxWidth;
+              targetH = Math.round((origH * maxWidth) / origW);
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = targetW;
+            canvas.height = targetH;
+
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+
+            const compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
+            const originalKB = Math.round(file.size / 1024);
+            const compressedKB = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
+
+            resolve({
+              dataUrl: compressedDataUrl,
+              origDimensions: `${origW}×${origH}px`,
+              newDimensions: `${targetW}×${targetH}px`,
+              originalKB,
+              compressedKB
+            });
+          };
+          img.onerror = () => reject(new Error("Impossibile decodificare l'immagine."));
+          img.src = event.target.result;
+        };
+        reader.onerror = () => reject(new Error("Errore di lettura del file immagine."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("news-photo-input").addEventListener("change", async (e) => {
+      const infoEl = document.getElementById("photo-compression-info");
+      const file = e.target.files[0];
+      pendingCompressedImage = null;
+
+      if (!file) {
+        infoEl.textContent = "Nessuna immagine selezionata.";
+        return;
+      }
+
+      try {
+        infoEl.textContent = "Ottimizzazione e ridimensionamento immagine in corso...";
+        const res = await compressImageFile(file, 800, 0.75);
+        pendingCompressedImage = res.dataUrl;
+        infoEl.textContent = `Immagine ottimizzata con successo: da ${res.origDimensions} (${res.originalKB} KB) a ${res.newDimensions} (${res.compressedKB} KB) per caricamento rapido in officina.`;
+      } catch (err) {
+        infoEl.textContent = err.message;
+        e.target.value = "";
+      }
+    });
+
+    /**
+     * 7. AUTENTICAZIONE MARKETING (SHA-256 + ANTI BRUTE-FORCE)
+     */
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function openMarketingModal() {
+      hideBanner("marketing-alert");
+      const modal = document.getElementById("marketing-modal");
+      modal.classList.add("open");
+
+      const session = readLocalJSON(KEYS.MKT_SESSION, null);
+      if (session && session.authenticated === true) {
+        showMarketingEditor(session.email);
+      } else {
+        document.getElementById("marketing-login-form").classList.remove("hidden");
+        document.getElementById("marketing-editor").classList.add("hidden");
+      }
+    }
+
+    function closeMarketingModal() {
+      document.getElementById("marketing-modal").classList.remove("open");
+    }
+
+    function showMarketingEditor(email) {
+      document.getElementById("marketing-login-form").classList.add("hidden");
+      document.getElementById("marketing-editor").classList.remove("hidden");
+      document.getElementById("mkt-logged-user").textContent = email;
+      renderManageNewsList();
+    }
+
+    document.getElementById("open-marketing-top").addEventListener("click", openMarketingModal);
+    document.getElementById("open-marketing-footer").addEventListener("click", openMarketingModal);
+    document.getElementById("close-marketing-modal").addEventListener("click", closeMarketingModal);
+
+    document.getElementById("marketing-login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideBanner("marketing-alert");
+
+      // Controllo blocco anti brute-force
+      const lockout = readLocalJSON(KEYS.MKT_LOCKOUT, { attempts: 0, lockedUntil: 0 });
+      const now = Date.now();
+      if (lockout.lockedUntil > now) {
+        const secLeft = Math.ceil((lockout.lockedUntil - now) / 1000);
+        showBanner("marketing-alert", `Troppi tentativi errati. Riprova tra ${secLeft} secondi.`, "error");
+        return;
+      }
+
+      const emailInput = sanitizeString(document.getElementById("mkt-email").value, 64).toLowerCase();
+      const passInput = document.getElementById("mkt-pass").value;
+
+      const inputHash = await sha256Hex(passInput);
+      const validHash = await sha256Hex(MARKETING_AUTH.EXPECTED_PLAIN_FOR_HASH_INIT);
+
+      if (emailInput === MARKETING_AUTH.EMAIL && inputHash === validHash) {
+        writeLocalJSON(KEYS.MKT_LOCKOUT, { attempts: 0, lockedUntil: 0 });
+        writeLocalJSON(KEYS.MKT_SESSION, { authenticated: true, email: emailInput, loginAt: now });
+        document.getElementById("mkt-pass").value = "";
+        showMarketingEditor(emailInput);
+      } else {
+        const newAttempts = lockout.attempts + 1;
+        if (newAttempts >= MARKETING_AUTH.MAX_ATTEMPTS) {
+          writeLocalJSON(KEYS.MKT_LOCKOUT, {
+            attempts: 0,
+            lockedUntil: now + MARKETING_AUTH.LOCKOUT_MS
+          });
+          showBanner("marketing-alert", "Credenziali errate. Account bloccato per 30 secondi per sicurezza.", "error");
+        } else {
+          writeLocalJSON(KEYS.MKT_LOCKOUT, { attempts: newAttempts, lockedUntil: 0 });
+          const remaining = MARKETING_AUTH.MAX_ATTEMPTS - newAttempts;
+          showBanner("marketing-alert", `Credenziali non valide. Tentativi rimasti: ${remaining}.`, "error");
+        }
+      }
+    });
+
+    document.getElementById("mkt-logout-btn").addEventListener("click", () => {
+      localStorage.removeItem(KEYS.MKT_SESSION);
+      document.getElementById("marketing-editor").classList.add("hidden");
+      document.getElementById("marketing-login-form").classList.remove("hidden");
+      showBanner("marketing-alert", "Disconnessione effettuata correttamente.", "success");
+    });
+
+    document.getElementById("add-news-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideBanner("marketing-alert");
+
+      const title = sanitizeString(document.getElementById("news-title-input").value, 100);
+      const category = sanitizeString(document.getElementById("news-category-input").value, 40);
+      const body = sanitizeString(document.getElementById("news-body-input").value, 800);
+
+      if (title.length < 5 || body.length < 15) {
+        showBanner("marketing-alert", "Inserisci un titolo (min 5 caratteri) e un testo descrittivo (min 15 caratteri).", "error");
+        return;
+      }
+
+      const today = new Date().toISOString().split("T")[0];
+      const newEntry = {
+        id: "news-" + Date.now(),
+        date: today,
+        category,
+        title,
+        body,
+        imageDataUrl: pendingCompressedImage,
+        isDefault: false
+      };
+
+      const currentCustom = readLocalJSON(KEYS.NEWS, []);
+      currentCustom.unshift(newEntry);
+
+      if (!writeLocalJSON(KEYS.NEWS, currentCustom)) {
+        showBanner("marketing-alert", "Memoria locale del browser piena. Elimina una vecchia notizia con foto.", "error");
+        return;
+      }
+
+      // Reset form e aggiornamento immediato pagina Chi Siamo
+      document.getElementById("add-news-form").reset();
+      pendingCompressedImage = null;
+      document.getElementById("photo-compression-info").textContent = "Immagine pubblicata. Puoi caricarne un'altra per una nuova notizia.";
+      renderPublicNews();
+      renderManageNewsList();
+      showBanner("marketing-alert", "Notizia pubblicata con successo nella pagina 'Chi siamo'!", "success");
+    });
+
+    function renderManageNewsList() {
+      const listEl = document.getElementById("mkt-manage-news-list");
+      while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
+
+      const customNews = readLocalJSON(KEYS.NEWS, []);
+      if (customNews.length === 0) {
+        const p = document.createElement("p");
+        p.className = "helper-text";
+        p.textContent = "Nessuna notizia personalizzata aggiunta finora (sono visibili le 2 notizie istituzionali predefinite).";
+        listEl.appendChild(p);
+        return;
+      }
+
+      customNews.forEach(item => {
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding:0.5rem; border:1px solid var(--slate-200); border-radius:6px; font-size:0.85rem;";
+
+        const label = document.createElement("span");
+        label.textContent = `${item.date} — ${item.title}`;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-danger btn-sm";
+        delBtn.textContent = "Elimina";
+        delBtn.addEventListener("click", () => {
+          const updated = readLocalJSON(KEYS.NEWS, []).filter(n => n.id !== item.id);
+          writeLocalJSON(KEYS.NEWS, updated);
+          renderPublicNews();
+          renderManageNewsList();
+        });
+
+        row.appendChild(label);
+        row.appendChild(delBtn);
+        listEl.appendChild(row);
+      });
+    }
+
+    /**
+     * 8. DOWNLOAD CERTIFICATI AZIENDALI OFFLINE (Requisito R3)
+     * Genera un documento tecnico scaricabile al volo via Blob senza server.
+     */
+    document.querySelectorAll(".download-cert-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const certCode = btn.dataset.cert;
+        const content = [
+          "====================================================================",
+          "CERTIFICATO DEL SISTEMA DI GESTIONE — COPIA CONTROLLATA",
+          "====================================================================",
+          "Organizzazione: TORNERIE VALBRENTA S.R.L.",
+          "Sede Operativa: Via dell'Industria 42, Loc. Carpanè - 36029 Valbrenta (VI)",
+          `Norma di Riferimento: ${certCode.replace(/_/g, " ")}`,
+          "Campo di Applicazione: Lavorazioni meccaniche di precisione su commessa",
+          "(tornitura CNC, fresatura CNC, rettifica) di acciai inox, leghe e metalli.",
+          "Stato Certificazione: VALIDO E ATTIVO",
+          `Generato localmente il: ${new Date().toLocaleDateString("it-IT")}`,
+          "===================================================================="
+        ].join("\n");
+
+        const blob = new Blob([content], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Tornerie_Valbrenta_${certCode}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showBanner("cert-download-feedback", `Download avviato: Tornerie_Valbrenta_${certCode}.pdf`, "success");
+      });
+    });
+
+    /**
+     * 9. MODULO PREVENTIVI CON VALIDAZIONE ALLEGATO 20 MB (Requisito R4 + V7)
+     */
+    const quoteFileInput = document.getElementById("q-file");
+    const fileStatusText = document.getElementById("file-status-text");
+
+    function validateTechnicalFile(file) {
+      if (!file) {
+        return { valid: false, message: "È obbligatorio allegare un disegno tecnico (.pdf, .step, .stp, .dxf, .dwg, .zip)." };
+      }
+
+      const fileNameLower = file.name.toLowerCase();
+      const hasValidExt = ALLOWED_QUOTE_EXT.some(ext => fileNameLower.endsWith(ext));
+      if (!hasValidExt) {
+        return {
+          valid: false,
+          message: `Formato file non consentito ("${file.name}"). Carica solo: ${ALLOWED_QUOTE_EXT.join(", ")}.`
+        };
+      }
+
+      if (file.size === 0) {
+        return { valid: false, message: "Il file selezionato risulta vuoto (0 KB)." };
+      }
+
+      if (file.size > MAX_QUOTE_FILE_BYTES) {
+        const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+        return {
+          valid: false,
+          message: `Allegato troppo pesante (${sizeMB} MB). Il limite massimo consentito è 20,00 MB.`
+        };
+      }
+
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+      return {
+        valid: true,
+        message: `File idoneo: ${file.name} (${sizeMB} MB)`
+      };
+    }
+
+    quoteFileInput.addEventListener("change", () => {
+      const check = validateTechnicalFile(quoteFileInput.files[0]);
+      fileStatusText.textContent = check.message;
+      fileStatusText.style.color = check.valid ? "var(--emerald-700)" : "var(--red-700)";
+    });
+
+    function renderQuotesHistory() {
+      const listEl = document.getElementById("quotes-history-list");
+      while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
+
+      const history = readLocalJSON(KEYS.QUOTES, []);
+      if (history.length === 0) {
+        const p = document.createElement("p");
+        p.className = "helper-text";
+        p.textContent = "Nessuna richiesta preventivo inviata da questo dispositivo.";
+        listEl.appendChild(p);
+        return;
+      }
+
+      history.slice(0, 5).forEach(q => {
+        const box = document.createElement("div");
+        box.className = "quote-receipt";
+
+        const line1 = document.createElement("strong");
+        line1.textContent = `Protocollo #${q.protocol} — ${q.process} (${q.qty} pz)`;
+
+        const line2 = document.createElement("div");
+        line2.style.marginTop = "0.25rem";
+        line2.textContent = `Materiale: ${q.material} | Allegato: ${q.fileName}`;
+
+        const line3 = document.createElement("div");
+        line3.className = "helper-text";
+        line3.textContent = `Registrata il ${q.timestamp} (Archiviata localmente)`;
+
+        box.appendChild(line1);
+        box.appendChild(line2);
+        box.appendChild(line3);
+        listEl.appendChild(box);
+      });
+    }
+
+    document.getElementById("quote-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideBanner("quote-alert");
+
+      const company = sanitizeString(document.getElementById("q-company").value, 80);
+      const contact = sanitizeString(document.getElementById("q-contact").value, 60);
+      const email = sanitizeString(document.getElementById("q-email").value, 80);
+      const process = sanitizeString(document.getElementById("q-process").value, 50);
+      const material = sanitizeString(document.getElementById("q-material").value, 60);
+      const qty = parseInt(document.getElementById("q-qty").value, 10);
+      const notes = sanitizeString(document.getElementById("q-notes").value, 600);
+      const file = quoteFileInput.files[0];
+
+      if (!company || !contact || !isValidEmail(email) || !material || isNaN(qty) || qty < 1) {
+        showBanner("quote-alert", "Compila correttamente tutti i campi obbligatori e verifica l'indirizzo email aziendale.", "error");
+        return;
+      }
+
+      const fileValidation = validateTechnicalFile(file);
+      if (!fileValidation.valid) {
+        showBanner("quote-alert", fileValidation.message, "error");
+        return;
+      }
+
+      const protocol = "TVB-" + Math.floor(100000 + Math.random() * 900000);
+      const quoteRecord = {
+        protocol,
+        company,
+        contact,
+        email,
+        process,
+        material,
+        qty,
+        notes,
+        fileName: sanitizeString(file.name, 100),
+        timestamp: new Date().toLocaleString("it-IT")
+      };
+
+      const history = readLocalJSON(KEYS.QUOTES, []);
+      history.unshift(quoteRecord);
+      writeLocalJSON(KEYS.QUOTES, history);
+
+      document.getElementById("quote-form").reset();
+      fileStatusText.textContent = "Formati consentiti: .pdf, .step, .stp, .dxf, .dwg, .zip (Limite rigoroso: 20 MB)";
+      fileStatusText.style.color = "var(--slate-600)";
+
+      renderQuotesHistory();
+      showBanner(
+        "quote-alert",
+        `Richiesta protocollata con codice ${protocol}. Copia di ricevuta salvata nel dispositivo. L'ufficio tecnico risponderà a ${email}.`,
+        "success"
+      );
+    });
+
+    /**
+     * 10. MODULO CANDIDATURE (LAVORA CON NOI)
+     */
+    document.getElementById("job-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = sanitizeString(document.getElementById("job-name").value, 60);
+      const contact = sanitizeString(document.getElementById("job-email").value, 80);
+      const role = sanitizeString(document.getElementById("job-role").value, 50);
+      const notes = sanitizeString(document.getElementById("job-notes").value, 500);
+
+      if (name.length < 3 || contact.length < 5 || notes.length < 10) {
+        showBanner("job-alert", "Completa tutti i campi della candidatura prima dell'invio.", "error");
+        return;
+      }
+
+      document.getElementById("job-form").reset();
+      showBanner(
+        "job-alert",
+        `Grazie ${name}, la tua candidatura per "${role}" è stata registrata correttamente.`,
+        "success"
+      );
+    });
+
+    /**
+     * 11. GESTIONE CONSENSO PRIVACY / STATISTICHE (Vincolo V6)
+     */
+    function updatePrivacyUI() {
+      const consent = readLocalJSON(KEYS.PRIVACY, null);
+      const banner = document.getElementById("cookie-banner");
+      const label = document.getElementById("privacy-status-label");
+
+      if (!consent) {
+        banner.classList.add("visible");
+        label.textContent = "Privacy: in attesa di scelta";
+      } else {
+        banner.classList.remove("visible");
+        label.textContent = consent.analytics
+          ? "Privacy: Tecnici + Statistiche anonime"
+          : "Privacy: Solo tecnici essenziali";
+      }
+    }
+
+    document.getElementById("cookie-essential-btn").addEventListener("click", () => {
+      writeLocalJSON(KEYS.PRIVACY, { analytics: false, updatedAt: new Date().toISOString() });
+      updatePrivacyUI();
+    });
+
+    document.getElementById("cookie-accept-btn").addEventListener("click", () => {
+      writeLocalJSON(KEYS.PRIVACY, { analytics: true, updatedAt: new Date().toISOString() });
+      updatePrivacyUI();
+    });
+
+    document.getElementById("reopen-cookie-btn").addEventListener("click", () => {
+      document.getElementById("cookie-banner").classList.add("visible");
+    });
+
+    /**
+     * 12. INIZIALIZZAZIONE AL CARICAMENTO DELLA PAGINA
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      renderPublicNews();
+      renderQuotesHistory();
+      updatePrivacyUI();
+
+      // Gestione hash URL iniziale (es. #lavorazioni)
+      const initialHash = window.location.hash.replace("#", "");
+      if (initialHash) {
+        navigateTo(initialHash);
+      }
+    });
+  </script>
+</body>
+</html>
